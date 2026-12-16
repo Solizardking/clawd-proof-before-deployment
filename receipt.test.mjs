@@ -55,6 +55,7 @@ test("capture then finish writes a scoped receipt", () => {
     assert.equal(fin.outputs["binary-sha256"], digest);
     const rec = JSON.parse(readFileSync(fin.outputs["receipt-path"], "utf8"));
     assert.equal(rec.artifact.sha256, digest);
+    assert.equal(rec.lean.clientRef, "Solizardking/lean-solana-client@v1");
     assert.equal(rec.claims.expectedDigestMatched, true);
     assert.equal(rec.claims.standaloneProofCheckPassed, true);
     for (const k of ["executionAuthorized", "deployPerformed", "chainIdentityVerified", "proofToExecutableRefinement", "reproducibleBuildProven"]) assert.equal(rec.claims[k], false, k);
@@ -141,5 +142,5 @@ test("action.yml references root receipt.mjs and pins the Lean client", () => {
   assert.match(y, /name: CLAWD Proof Before Deployment/);
   assert.match(y, /GITHUB_ACTION_PATH\/receipt\.mjs/);
   assert.doesNotMatch(y, /clawd-verify/);
-  assert.match(y, /Solizardking\/lean-solana-client@52b2f72502d4a709e5e02dad90941e2196b8536e/);
+  assert.match(y, /Solizardking\/lean-solana-client@v1/);
 });

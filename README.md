@@ -49,14 +49,14 @@ For supply-chain safety, pin `@v1` to the full release commit SHA. The caller ch
 
 ## Receipt
 
-The receipt records the checkout commit, source digests, artifact digest, the pinned Lean client commit, the toolchain and run metadata. Its `claims` section states explicitly what was and wasn't established.
+The receipt records the checkout commit, source digests, artifact digest, the Lean client reference, the toolchain and run metadata. Its `claims` section states explicitly what was and wasn't established.
 
 ## Security notes
 
 - Proof and artifact paths must be workspace-relative. Absolute paths, `..` escapes and symlinks that resolve outside the workspace are rejected.
 - Lean sources can execute code during elaboration. Don't use this action in privileged `pull_request_target` workflows, and don't give the job secrets.
 - An optional `expected-sha256` must come from a trusted external source if it is meant to establish independent identity.
-- The Lean check is pinned to `Solizardking/lean-solana-client@52b2f72502d4a709e5e02dad90941e2196b8536e`.
+- The Lean check uses `Solizardking/lean-solana-client@v1`.
 
 ## What it doesn't prove
 
